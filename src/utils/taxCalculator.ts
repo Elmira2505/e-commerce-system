@@ -1,5 +1,5 @@
-export function calculateTax(amount: number, tax: number): string {
-  return `$${ ((amount * tax) / 100).toFixed(2) }`;
+export function calculateTax(amount: number, tax: number): number {
+  return  Number(((amount * tax) / 100).toFixed(2));
 }
 
 

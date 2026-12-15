@@ -1,16 +1,20 @@
-const API_URL = "https://dummyjson.com/products";
+//const API_URL = "https://dummyjson.com/products";
 
-export async function fetchProducts(){
-    try{
-        const response = await fetch(API_URL);
-        if (!response.ok){
-            throw new Error(`HTTP Error:, ${response.status}`)
-        }
-        const data = await response.json()
-        console.log("product received:", data.products.length)
-        return data.products
-    } catch (error) {
-        console.error("faled to fetch produts:", error); 
-        throw error;
+import { handleError } from "../utils/errorHandler.js";
+
+const API_URL = "https://dummyjson.com/products?limit=5";
+
+export async function fetchProducts(): Promise<any[]> {
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`);
     }
+    const data = await response.json();
+    //  console.log("product received:", data.products.length)
+    return data.products;
+  } catch (error: unknown) {
+    console.error(handleError(error));
+    throw error;
+  }
 }

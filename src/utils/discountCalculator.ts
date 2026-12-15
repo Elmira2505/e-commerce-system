@@ -1,5 +1,5 @@
-export function calculateDiscount(price: number, tax: number): string {
-  return `$${((price * tax) / 100).toFixed(2)}`;
+export function calculateDiscount(price: number, discountPercentage: number): number {
+  return Number(((price * discountPercentage) / 100).toFixed(2));
 }
 
-console.log(calculateDiscount(3.33, 4.75));
+//console.log(calculateDiscount(3.33, 4.75));
